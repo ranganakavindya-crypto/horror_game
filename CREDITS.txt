@@ -1,0 +1,15 @@
+The Sixth Guest: art credits
+
+Characters are built on the MakeHuman / MPFB2 community base mesh and shapes (CC0).
+Some props come from the Khronos glTF Sample Assets collection (github.com/KhronosGroup/glTF-Sample-Assets):
+
+CC BY 4.0 (creativecommons.org/licenses/by/4.0)
+  Anisotropy Barn Lamp, (c) 2023 Wayfair, LLC
+  Stained Glass Lamp, (c) 2021 Wayfair
+  Sheen Wood Leather Sofa, (c) 2024 Darmstadt Graphics Group GmbH
+  A Beautiful Game (chess set), (c) 2020 ASWF, glTF conversion by Ed Mackey
+CC0
+  Antique Camera, Scattering Skull, Glass Vase with Flowers, Lantern
+
+Changes: textures were resized, models scaled and rendered into the scenes.
+Everything else (rooms, ghost, cloth, sound, story, code) was made for this game.

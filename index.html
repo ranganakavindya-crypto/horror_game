@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>The Sixth Guest</title>
+<meta name="claude:search" content="The Sixth Guest is a first-person horror detective game for phones and PC. Look around five realistic candle-lit rooms of Vesper House with a torch and a violet lamp, find hidden clues, and solve a logic case in each room while a ghost hunts you. Puzzles change every play and end with a detective IQ score. Similar to escape room, point-and-click mystery and haunted house games.">
+<meta name="theme-color" content="#050404">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Spectral:wght@400;600&family=La+Belle+Aurore&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#e9dfcd;--dim:#a99f8e;--wax:#f0b765;--blood:#a4161a;--uv:#a98bff;--pad:max(14px,env(safe-area-inset-left));--top:max(12px,env(safe-area-inset-top));--bot:max(14px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#050404;color:var(--ink);font:17px/1.55 Spectral,Georgia,serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--wax);outline-offset:3px}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}.hand{font-family:"La Belle Aurore","Segoe Script",cursive;font-size:25px;line-height:1.35}
+[hidden]{display:none!important}
+#gl,#fx{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}#fx{pointer-events:none}
+.btn{min-height:48px;padding:10px 22px;border:1px solid #e9dfcd55;border-radius:3px;background:#0b0908cc;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--wax)}.btn.go{background:#6d1013;border-color:#b3353a}.btn.go:hover{background:#8a161a}.btn:disabled{opacity:.35;cursor:default}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* screens */
+.scr{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;padding:var(--top) var(--pad) var(--bot)}
+#title{display:flex;flex-direction:column;justify-content:flex-end;background:#050404}
+#title .bg{position:absolute;inset:0;background:#020202 url(a/title.jpg) 50% -3vh/auto 66vh no-repeat}#title .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050404 4%,#050404f0 36%,transparent 60%)}
+#title .in{position:relative;max-width:560px;padding:0 4px 10px}
+#title h1{font-size:clamp(46px,11vw,84px);letter-spacing:-.01em;margin-bottom:10px}
+#title .btn{padding-inline:17px}#title .lead{color:#d3c7b3;max-width:34em;margin-bottom:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(min-width:760px),(min-aspect-ratio:1/1){#title .bg{background-size:auto 112vh;background-position:calc(100% + 6vw) 0}#title .in{max-width:min(500px,48vw)}#title{justify-content:center;padding-left:7vw}#title .bg::after{background:linear-gradient(90deg,#020202 22%,#02020299 46%,transparent 62%)}}
+@media(max-height:460px){#title{justify-content:center}#title h1{font-size:44px}#title .lead{margin-bottom:10px;font-size:15px}}
+/* hud */
+#hud{position:fixed;inset:0;z-index:5;pointer-events:none}#hud>*{position:absolute}
+#hud button{pointer-events:auto}
+#lv{left:var(--pad);top:var(--top);text-shadow:0 1px 6px #000}#lv b{font:400 20px/1.1 "IM Fell English",serif;display:block}#lv span{font-size:14px;color:var(--dim)}
+#fear{left:50%;bottom:0;width:100%;height:3px;transform:translateX(-50%) scaleX(0);background:var(--blood);box-shadow:0 0 14px var(--blood)}
+.tools{right:var(--pad);bottom:calc(var(--bot) + 6px);display:flex;flex-direction:column;gap:12px}.tools2{right:var(--pad);top:var(--top);display:flex;gap:10px}
+.ic{width:56px;height:56px;border-radius:50%;background:#0a0807b0;border:1px solid #e9dfcd40;display:grid;place-items:center;position:relative}.tools2 .ic{width:46px;height:46px}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.on{color:#fff3d6;border-color:var(--wax);box-shadow:0 0 18px #f0b76555}#uvb.on{color:var(--uv);border-color:var(--uv);box-shadow:0 0 20px #7a4dff88}
+.ic i{position:absolute;right:-2px;top:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--blood);font:600 13px/20px Spectral;padding:0 5px;color:#fff}
+#say{left:50%;bottom:calc(var(--bot) + 34px);transform:translateX(-50%);width:min(620px,calc(100% - 170px));text-align:center;text-shadow:0 1px 3px #000,0 0 16px #000;font-size:18px;opacity:0;transition:opacity .4s}
+.hs{width:54px;height:54px;margin:-27px 0 0 -27px;left:0;top:0;opacity:0;will-change:transform}
+.hs::before{content:"";position:absolute;inset:19px;border-radius:50%;background:#ffe9bd;box-shadow:0 0 12px 3px #ffca70aa}.hs::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid #ffe9bdaa;animation:pul 2.2s infinite ease-out}
+.hs.uv::before{background:#d6c6ff;box-shadow:0 0 14px 4px #8a5cff}.hs.uv::after{border-color:var(--uv)}.hs.seen::before{background:#8d8473;box-shadow:none;inset:22px}.hs.seen::after{animation:none;opacity:.35}
+.hs span{position:absolute;left:50%;top:46px;transform:translateX(-50%);white-space:nowrap;font-size:14px;text-shadow:0 1px 4px #000,0 0 8px #000}
+@keyframes pul{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.25);opacity:0}}
+/* panel */
+#panel{position:fixed;inset:0;z-index:22;display:flex;align-items:center;justify-content:center;padding:calc(var(--top) + 6px) var(--pad) var(--bot);background:#030202d0}
+#card{position:relative;width:min(880px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:#0d0a08;border:1px solid #3b3026;box-shadow:0 20px 90px #000;display:grid}
+#card.pic{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}#card .im{background:center/cover;min-height:340px;position:relative}
+#card .tx{padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:center}
+#card h2{font-size:31px;padding-right:40px}#card .x{position:absolute;right:6px;top:6px;width:46px;height:46px;z-index:3;font-size:30px;line-height:1;text-shadow:0 0 6px #000}
+@media(max-width:640px){#card.pic{grid-template-columns:minmax(0,1fr)}#card .im{min-height:0;height:34vh}#card .tx{padding:18px 18px 20px}#card h2{font-size:27px}}
+#card .im{background-position:50% 28%}.sus button{padding-inline:4px}@media(max-width:640px){#card.pz .im{height:17vh}#card.pz .tx{gap:11px;padding-top:12px}}@media(max-height:460px){#card .im{min-height:200px}#card .tx{padding:14px 18px;gap:9px}#card h2{font-size:24px}}
+.note{background:#cdbb95;color:#2a1d12;padding:16px 18px;width:100%;box-shadow:inset 0 0 40px #7a5a2c88}.note .hand{font-size:24px}
+.dim{color:var(--dim)}.bad{color:#ef8a83}.good{color:#cfe0a8}
+input.nm{font:16px Spectral,serif;font-size:19px;background:#0005;color:inherit;border:0;border-bottom:1px solid currentColor;padding:9px 6px;width:100%;user-select:text;-webkit-user-select:text}
+.wheels{display:flex;gap:12px}.wh{display:grid;gap:4px;text-align:center}.wh button{width:64px;height:46px;font-size:22px;border:1px solid #4a3d2f;background:#15110d}.wh b{font:400 46px/62px "IM Fell English",serif;background:linear-gradient(#050404,#2b231b 50%,#050404);border:1px solid #4a3d2f}
+.sus{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;width:100%}.sus button{text-align:center;font-size:14px;line-height:1.25;padding-bottom:6px;border:1px solid #3b3026}.sus button:hover,.sus button.sel{border-color:var(--wax)}.sus img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:6px}
+.jugs{display:flex;gap:26px;align-items:flex-end;justify-content:center;width:100%}.jug{text-align:center}.jug .g{width:92px;border:3px solid #a8623b;border-top:0;border-radius:4px 4px 16px 16px;position:relative;overflow:hidden;background:#0a0604;margin:0 auto 6px}.jug .w{position:absolute;inset:auto 0 0;background:linear-gradient(#5b7680,#1d2b30);transition:height .5s}.jug .g b{position:absolute;inset:0;display:grid;place-items:center;font:400 30px "IM Fell English",serif;text-shadow:0 0 6px #000}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.ops .btn{padding:8px 6px;font-size:16px;line-height:1.2}
+.fuse{display:grid;grid-template-columns:repeat(3,72px);gap:10px;padding:14px;background:#15171a;border:6px solid #2d1d11;margin:auto}.fuse button{width:72px;height:72px;border-radius:50%;background:radial-gradient(#2b2620,#0c0a08);border:3px solid #6d5427}.fuse button.on{background:radial-gradient(#fff4cf 15%,#ffb545 45%,#7a4306);box-shadow:0 0 26px #ffab3c99}
+.dial{width:min(290px,72vw,58vh);aspect-ratio:1;touch-action:none;margin:auto;display:block}
+.cl{border-top:1px solid #2c241c;padding:10px 0;width:100%}.cl:first-child{border:0}
+.lvs{display:grid;gap:8px;width:100%}.lvs button{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:1px solid #3b3026;padding:6px 14px 6px 6px}.lvs button:hover:not(:disabled){border-color:var(--wax)}.lvs button:disabled{opacity:.4}.lvs img{width:74px;height:54px;object-fit:cover;display:block}.lvs b{font:400 21px "IM Fell English",serif;display:block;line-height:1.1}.lvs small{font-size:14px;color:var(--dim)}
+.set{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:48px;border-bottom:1px solid #2c241c;text-align:left}.set b{font-weight:600;color:var(--wax);flex:none}
+.iq{font:400 clamp(84px,20vw,132px)/.9 "IM Fell English",serif}
+#fade{position:fixed;inset:0;z-index:25;background:#000;opacity:0;pointer-events:none;transition:opacity .7s;display:grid;place-items:center;padding:24px}#fade.on{opacity:1;pointer-events:auto}#fade div{max-width:520px;text-align:center}#fade h2{font-size:clamp(34px,8vw,54px);margin-bottom:12px}#fade p{color:#cfc3b0}#bar{height:2px;background:#e9dfcd30;margin:26px auto 0;width:200px}#bar i{display:block;height:100%;width:0;background:var(--wax)}
+#fade .btn{margin-top:22px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud" hidden>
+  <div id="lv"><b></b><span></span></div>
+  <div class="tools2">
+    <button class="ic" id="hintb" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.2M12 17.3v.2"/><circle cx="12" cy="12" r="9.5"/></svg></button>
+    <button class="ic" id="menub" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  </div>
+  <div class="tools">
+    <button class="ic" id="bookb" aria-label="Casebook"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg><i hidden></i></button>
+    <button class="ic" id="uvb" aria-label="Violet lamp"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="ic on" id="torchb" aria-label="Torch"><svg viewBox="0 0 24 24"><path d="M3.5 14.5 10 8l6 6-6.5 6.5zM10 8l2.5-4.5L20.5 11.5 16 14M8.700 15.300l1.600-1.600"/></svg></button>
+  </div>
+  <div id="say" role="status" aria-live="polite"></div>
+  <div id="fear"></div>
+</div>
+<div id="panel" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
+<div id="fade"><div></div></div>
+<section id="title" class="scr"><div class="bg"></div><div class="in">
+  <h1>The Sixth Guest</h1>
+  <p class="lead">In 1926 six people came to dinner at Vesper House. Only five were ever named. Tonight you find the last one.</p>
+  <div class="row"><button class="btn go" id="play">Enter the house</button><button class="btn" id="cases">Cases</button><button class="btn" id="setb">Settings</button></div>
+  <p class="dim" style="font-size:15px;margin-top:14px">Best with headphones, in the dark. Contains a ghost, sudden scares and a poisoning. You can turn jump scares off in Settings.</p>
+</div></section>
+<canvas id="fx" style="z-index:30" hidden></canvas>
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="cases.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
